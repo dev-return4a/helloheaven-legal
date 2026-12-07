@@ -1,0 +1,25 @@
+# 공식 홈페이지 정적 사본(2026-12-07): 30분마다 서버의 공지(notices.json) · 확률 정보(odds.json)를 읽어 새로 만들고, 바뀌었으면 올림(GitHub Pages 가 다시 게시).
+# 공개(anon) 키만 씀. 저장소 비밀 값 HH_SUPABASE_URL · HH_SUPABASE_ANON 이 있으면 그것을, 없으면 빌드 때 tools/*.mjs 에 넣은 값을 씀. service_role 키는 넣지 말 것.
+name: notices
+on:
+  schedule: [{ cron: '*/30 * * * *' }]
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: site-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      HH_SUPABASE_URL: ${{ secrets.HH_SUPABASE_URL }}
+      HH_SUPABASE_ANON: ${{ secrets.HH_SUPABASE_ANON }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node tools/notices-sync.mjs notices.json
+      - run: node tools/odds-sync.mjs odds.json
+      - run: |
+          if [ -n "$(git status --porcelain notices.json odds.json)" ]; then
+            git config user.name "notices-bot"; git config user.email "notices-bot@users.noreply.github.com"
+            git add notices.json odds.json && git commit -m "공지 · 확률 사본 갱신" && git push
+          fi

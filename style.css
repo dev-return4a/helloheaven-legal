@@ -123,3 +123,25 @@ tr:last-child td { border-bottom: 0; }
 .foot-nav a:hover { text-decoration: underline; }
 .biz { margin: 6px 0; }
 .copy { margin: 6px 0 0; font-size: 12.5px; }
+
+/* ───── 공지사항(2026-12-07 공지 통합) ───── */
+.ntabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; }
+.ntabs a { padding: 6px 14px; border-radius: 999px; border: 2px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 700; font-size: 14px; background: #fff; }
+.ntabs a.on { background: var(--lilac); border-color: var(--lilac-d); color: #fff; }
+.nlist { display: flex; flex-direction: column; gap: 8px; }
+.nrow { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; border: 2px solid var(--line); background: #fff; text-decoration: none; color: var(--ink); }
+.nrow:hover { border-color: var(--lilac); color: var(--ink); }
+.nrow.pin { background: #fff4fa; border-color: #ffc2de; }
+.nt { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nd { color: var(--ink-2); font-size: 14px; }
+.npin { color: var(--pink-d); font-size: 13px; }
+.ncat { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff; background: var(--pink); white-space: nowrap; }
+.c-maint { background: #7a5a98; } .c-update { background: #4f8ff7; } .c-event { background: #f08a24; } .c-urgent { background: #e53935; }
+.nmeta { color: var(--ink-2); font-size: 14px; }
+.ntitle { margin-bottom: 4px; }
+.nbody { margin: 14px 0 18px; font-size: 16px; }
+.nimg { max-width: 100%; border-radius: 16px; border: 2px solid var(--line); }
+.nempty, .nnote { color: var(--ink-2); }
+.nnote { font-size: 13px; margin-top: 18px; }
+.odds-src { font-size: 13.5px; color: var(--ink-2); background: #f6eefd; border-radius: 12px; padding: 8px 12px; }
+@media (max-width: 640px) { .nrow { grid-template-columns: 1fr auto; } .nrow .ncat { grid-column: 1 / -1; justify-self: start; } .nt { white-space: normal; } }
