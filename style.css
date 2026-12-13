@@ -145,3 +145,12 @@ tr:last-child td { border-bottom: 0; }
 .nnote { font-size: 13px; margin-top: 18px; }
 .odds-src { font-size: 13.5px; color: var(--ink-2); background: #f6eefd; border-radius: 12px; padding: 8px 12px; }
 @media (max-width: 640px) { .nrow { grid-template-columns: 1fr auto; } .nrow .ncat { grid-column: 1 / -1; justify-self: start; } .nt { white-space: normal; } }
+
+/* 일본어 · 영어는 keep-all 이 줄바꿈을 막아(일본어 = 띄어쓰기 없음) 구두점에서만 끊김 → 보통 규칙 */
+html:lang(ja) body, html:lang(en) body { word-break: normal; line-break: strict; }
+
+/* 언어 전환 줄 · 번역본 안내(2026-12-13: 이용약관 · 개인정보 처리방침 · 고객센터의 영어 · 일본어 쪽) */
+.langs { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px 6px; margin: 0 0 12px; font-size: 14px; color: var(--ink-2); }
+.langs a { padding: 3px 10px; border-radius: 999px; text-decoration: none; font-weight: 700; }
+.langs a[aria-current] { background: var(--lilac-l); color: var(--ink); }
+.trans-note { margin: 0 0 16px; padding: 10px 14px; background: #faf5ff; border: 2px dashed var(--line); border-radius: 14px; font-size: 14px !important; color: var(--ink-2); }
