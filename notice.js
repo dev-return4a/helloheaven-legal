@@ -53,39 +53,56 @@
       });
     }, function (e) { return keepPrev('연결 실패 ' + (e && e.message || e)); });
   }
-  function list(rows, cat) {
-    var tabs = '<div class="ntabs"><a href="notice.html"' + (!cat ? ' class="on"' : '') + '>전체</a>' + Object.keys(CAT).map(function (k) { return '<a href="notice.html?cat=' + k + '"' + (cat === k ? ' class="on"' : '') + '>' + CAT[k] + '</a>'; }).join('') + '</div>';
+  // 언어별 글(2026-12-14 영어 · 일본어 쪽): 공지는 news.lang 이 그 쪽 언어인 글만 보여 줌(관리자에서 언어별로 올림). 번역 글이 없으면 한국어 공지로 가는 길을 둠.
+  var TX = {
+    ko: { cat: CAT, title: '공지사항', all: '전체', pin: '고정', empty: '등록된 공지가 없어요.', gone: '없거나 게시가 끝난 공지예요.', back: '목록으로',
+      posted: '게시일 ', written: ' · 작성일 ', link: '관련 링크 보기', site: '헬로 헤븐 공지사항',
+      note: function (at) { return '지금은 저장된 공지를 보여 드리고 있어요' + (at ? '(' + at + ' 기준)' : '') + '.'; } },
+    en: { cat: { general: 'Notice', maint: 'Maintenance', update: 'Update', event: 'Event', urgent: 'Urgent' }, title: 'News', all: 'All', pin: 'Pinned',
+      empty: 'No news in English yet.', ko: 'See the latest news in Korean', gone: 'This notice does not exist or is no longer posted.', back: 'Back to list',
+      posted: 'Posted ', written: ' · Written ', link: 'Open related link', site: 'Hello Heaven News',
+      note: function (at) { return 'Showing saved news' + (at ? ' (as of ' + at + ')' : '') + '.'; } },
+    ja: { cat: { general: 'お知らせ', maint: 'メンテナンス', update: 'アップデート', event: 'イベント', urgent: '緊急' }, title: 'お知らせ', all: 'すべて', pin: '固定',
+      empty: '日本語のお知らせはまだありません。', ko: '最新のお知らせ（韓国語）を見る', gone: 'このお知らせは存在しないか、掲載が終了しました。', back: '一覧に戻る',
+      posted: '掲載日 ', written: ' · 作成日 ', link: '関連リンクを開く', site: 'ハローヘブン お知らせ',
+      note: function (at) { return '現在は保存済みのお知らせを表示しています' + (at ? '（' + at + '時点）' : '') + '。'; } }
+  };
+  function list(rows, cat, lang) {
+    var X = TX[lang] || TX.ko, C = X.cat;
+    var tabs = '<div class="ntabs"><a href="notice.html"' + (!cat ? ' class="on"' : '') + '>' + X.all + '</a>' + Object.keys(C).map(function (k) { return '<a href="notice.html?cat=' + k + '"' + (cat === k ? ' class="on"' : '') + '>' + C[k] + '</a>'; }).join('') + '</div>';
     var rs = rows.filter(function (n) { return !cat || n.category === cat; });
     var items = rs.length ? rs.map(function (n) {
-      return '<a class="nrow' + (n.pinned ? ' pin' : '') + '" href="notice.html?id=' + encodeURIComponent(n.id) + '"><span class="ncat c-' + esc(n.category || 'general') + '">' + esc(CAT[n.category] || '일반 공지') + '</span>' +
-        '<span class="nt">' + (n.pinned ? '<b class="npin">고정</b> ' : '') + esc(n.title) + '</span><span class="nd">' + day(when(n)) + '</span></a>';
-    }).join('') : '<p class="nempty">등록된 공지가 없어요.</p>';
-    return '<h1>공지사항</h1>' + tabs + '<div class="nlist">' + items + '</div>';
+      return '<a class="nrow' + (n.pinned ? ' pin' : '') + '" href="notice.html?id=' + encodeURIComponent(n.id) + '"><span class="ncat c-' + esc(n.category || 'general') + '">' + esc(C[n.category] || C.general) + '</span>' +
+        '<span class="nt">' + (n.pinned ? '<b class="npin">' + X.pin + '</b> ' : '') + esc(n.title) + '</span><span class="nd">' + day(when(n)) + '</span></a>';
+    }).join('') : '<p class="nempty">' + X.empty + (X.ko && !rows.length ? ' <a href="../notice.html" lang="ko" hreflang="ko">' + X.ko + '</a>' : '') + '</p>';
+    return '<h1>' + X.title + '</h1>' + tabs + '<div class="nlist">' + items + '</div>';
   }
-  function view(n) {
-    if (!n) return '<h1>공지사항</h1><p class="nempty">없거나 게시가 끝난 공지예요.</p><p><a class="btn" href="notice.html">목록으로</a></p>';
-    var meta = '<p class="nmeta"><span class="ncat c-' + esc(n.category || 'general') + '">' + esc(CAT[n.category] || '일반 공지') + '</span> 게시일 ' + day(when(n)) + (n.created_at && day(n.created_at) !== day(when(n)) ? ' · 작성일 ' + day(n.created_at) : '') + '</p>';
+  function view(n, lang) {
+    var X = TX[lang] || TX.ko, C = X.cat;
+    if (!n) return '<h1>' + X.title + '</h1><p class="nempty">' + X.gone + '</p><p><a class="btn" href="notice.html">' + X.back + '</a></p>';
+    var meta = '<p class="nmeta"><span class="ncat c-' + esc(n.category || 'general') + '">' + esc(C[n.category] || C.general) + '</span> ' + X.posted + day(when(n)) + (n.created_at && day(n.created_at) !== day(when(n)) ? X.written + day(n.created_at) : '') + '</p>';
     var img = n.image && /^https:\/\//.test(n.image) ? '<p><img class="nimg" src="' + esc(n.image) + '" alt="" loading="lazy" onerror="this.parentNode.remove()"></p>' : '';
     var body = esc(n.body || '').split(/\r?\n/).map(function (l) { return l ? link(l) : ''; }).join('<br>');
-    var lk = n.link_url && /^https:\/\//.test(n.link_url) ? '<p><a class="btn" href="' + esc(n.link_url) + '" target="_blank" rel="noopener">관련 링크 보기</a></p>' : '';
-    return '<h1 class="ntitle">' + esc(n.title) + '</h1>' + meta + img + '<div class="nbody">' + body + '</div>' + lk + '<p><a class="btn line" href="notice.html">목록으로</a></p>';
+    var lk = n.link_url && /^https:\/\//.test(n.link_url) ? '<p><a class="btn" href="' + esc(n.link_url) + '" target="_blank" rel="noopener">' + X.link + '</a></p>' : '';
+    return '<h1 class="ntitle">' + esc(n.title) + '</h1>' + meta + img + '<div class="nbody">' + body + '</div>' + lk + '<p><a class="btn line" href="notice.html">' + X.back + '</a></p>';
   }
-  /** 화면 전체(순수): 고른 결과 → { html, title, note }. */
-  function page(res, id, cat) {
-    var rows = (res.rows || []).filter(function (n) { return (n.lang || 'ko') === 'ko'; });
+  /** 화면 전체(순수): 고른 결과 → { html, title, note }. lang = 'ko'(기본) · 'en' · 'ja' — 그 언어(news.lang)의 글만. */
+  function page(res, id, cat, lang) {
+    lang = TX[lang] ? lang : 'ko'; var X = TX[lang];
+    var rows = (res.rows || []).filter(function (n) { return (n.lang || 'ko') === lang; });
     var one = id ? rows.filter(function (n) { return String(n.id) === String(id); })[0] : null;
     return {
-      html: id ? view(one) : list(rows, CAT[cat] ? cat : ''),
-      title: one ? one.title + ' | 헬로 헤븐 공지사항' : '',
-      note: res.live ? '' : '지금은 저장된 공지를 보여 드리고 있어요' + (res.at ? '(' + day(res.at) + ' 기준)' : '') + '.'
+      html: id ? view(one, lang) : list(rows, X.cat[cat] ? cat : '', lang),
+      title: one ? one.title + ' | ' + X.site : '',
+      note: res.live ? '' : X.note(res.at ? day(res.at) : '')
     };
   }
-  var api = { CAT: CAT, SELECT: SELECT, QUERY: QUERY, visible: visible, fromSnapshot: fromSnapshot, choose: choose, sync: sync, list: list, view: view, page: page, day: day };
+  var api = { CAT: CAT, TX: TX, SELECT: SELECT, QUERY: QUERY, visible: visible, fromSnapshot: fromSnapshot, choose: choose, sync: sync, list: list, view: view, page: page, day: day };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.HHNotice = api;
 
   // ── 브라우저 ──
   if (typeof document === 'undefined') return;
-  var box = document.getElementById('notice-app'); if (!box) return;
+  var box = document.getElementById('notice-box') || document.getElementById('notice-app'); if (!box) return;   // notice-box = 언어 전환 줄 아래 칸(2026-12-14)
   var CFG = root.HH_NOTICE || {};
   var live = Promise.resolve(null);
   if (CFG.url && CFG.key) {
@@ -95,10 +112,10 @@
   }
   live.then(function (rows) {
     if (Array.isArray(rows)) return choose(rows, null);
-    return fetch('notices.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+    return fetch((CFG.base || '') + 'notices.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       .then(function (s) { return choose(null, s); });
   }).then(function (res) {
-    var qs = new URLSearchParams(location.search), p = page(res, qs.get('id'), qs.get('cat'));
+    var qs = new URLSearchParams(location.search), p = page(res, qs.get('id'), qs.get('cat'), CFG.lang);
     box.innerHTML = p.html; if (p.title) document.title = p.title;
     if (p.note) { var e = document.createElement('p'); e.className = 'nnote'; e.textContent = p.note; box.appendChild(e); }
   });
