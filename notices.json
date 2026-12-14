@@ -1,6 +1,51 @@
 {
- "at": "2026-12-14T15:57:30.973Z",
+ "at": "2026-12-14T23:45:35.606Z",
  "rows": [
+  {
+   "id": 4,
+   "title": "개인정보 처리방침 정정과 보관 기간 변경 안내",
+   "body": "기존 처리방침에 빠진 푸시 알림 정보를 보완했습니다. 알림을 켜면 기기 토큰과 알림 설정 등을 사용하며, Android는 Firebase Cloud Messaging, iOS는 Apple 푸시 알림 서비스를 통해 알림을 전달합니다. 게임 설정에서 알림을 끌 수 있습니다. 이번 정정으로 수집 항목을 늘리거나 마케팅 수신에 동의한 것으로 처리하지 않습니다.\n\n2027년 1월 15일부터 다음 기준을 적용할 예정입니다.\n• 광고 보상 지급이 끝나면 계정 연결을 끊고, 미지급 거래는 기록 후 7일이 지나면 계정 연결을 끊습니다. 광고 거래 기록은 30일이 지나면 정리합니다.\n• 탈퇴 시 알림 토큰과 대기열, 작위 지급 기록, 미결제 구매 요청을 정리합니다. 결제와 연결된 구매 요청은 계정 ID를 단방향 변환해 사용일부터 5년간 보관합니다.\n• 계정 삭제 대장은 인증 계정 삭제를 확인한 경우 삭제일부터 7일과 백업 보관 기간 중 긴 기간이 지나면 정리합니다. 확인이 필요한 기록은 조치가 끝날 때까지 보관합니다.\n\n자세한 내용은 아래 개인정보 처리방침에서 확인해 주세요. 문의는 게임 설정의 계정 메뉴에서 고객 문의를 이용해 주세요.",
+   "image": "",
+   "link_url": "https://helloheaven.returnj.com/privacy.html",
+   "category": "general",
+   "pinned": true,
+   "created_at": "2026-12-14T23:45:28.256657+00:00",
+   "starts_at": null,
+   "ends_at": null,
+   "updated_at": "2026-12-14T23:45:28.256657+00:00",
+   "lang": "ko",
+   "platform": "all"
+  },
+  {
+   "id": 5,
+   "title": "Privacy policy corrections and new retention periods",
+   "body": "We have added details missing from our privacy policy about push notifications. If you enable notifications, we use a device token and notification preferences. Notifications are delivered through Firebase Cloud Messaging on Android and Apple Push Notification service on iOS. You can turn them off in game settings. This correction adds no new data collection and does not opt you into marketing.\n\nWe plan to apply these changes on January 15, 2027.\n• We remove the account link after an ad reward is granted. For ungranted rewards, we remove it after 7 days. Ad transaction records are cleared after 30 days.\n• When you delete your account, we clear push tokens, queued notifications, rank grants and unused purchase requests. Requests linked to payments are retained for 5 years from use with a one-way hash of your account ID.\n• Once authentication account deletion is confirmed, we clear the deletion ledger entry after 7 days from deletion or the backup retention period, whichever is longer. Unconfirmed entries are kept until resolved.\n\nSee the privacy policy below for details. For questions, open Settings, then Account and Customer Inquiry.",
+   "image": "",
+   "link_url": "https://helloheaven.returnj.com/en/privacy.html",
+   "category": "general",
+   "pinned": true,
+   "created_at": "2026-12-14T23:45:28.256657+00:00",
+   "starts_at": null,
+   "ends_at": null,
+   "updated_at": "2026-12-14T23:45:28.256657+00:00",
+   "lang": "en",
+   "platform": "all"
+  },
+  {
+   "id": 6,
+   "title": "プライバシーポリシーの訂正と保存期間変更のお知らせ",
+   "body": "従来のプライバシーポリシーに記載がなかったプッシュ通知の取扱いを追記しました。通知をオンにすると、端末のトークンや通知設定などを使用し、Android では Firebase Cloud Messaging、iOS では Apple プッシュ通知サービスを通じて通知を届けます。通知はゲーム内の設定でオフにできます。今回の訂正で収集項目が増えたり、広告メールなどの受信に同意したことになったりすることはありません。\n\n2027年1月15日から次の変更を予定しています。\n• 広告報酬の付与後にアカウントとの紐付けを解除します。未付与の場合は記録から7日後に解除し、広告取引の記録は30日経過後に削除します。\n• 退会時に通知トークン、通知の待機データ、爵位の付与記録、未決済の購入リクエストを削除します。決済に紐付く購入リクエストは、アカウントIDを一方向に変換して使用日から5年間保存します。\n• 認証アカウントの削除が確認できた場合、削除日から7日間またはバックアップの保存期間のうち長い方が過ぎた後に削除台帳の記録を消去します。未確認の記録は対応完了まで保存します。\n\n詳細は下記のプライバシーポリシーをご覧ください。ご質問はゲーム内設定のアカウントメニューからお問い合わせください。",
+   "image": "",
+   "link_url": "https://helloheaven.returnj.com/ja/privacy.html",
+   "category": "general",
+   "pinned": true,
+   "created_at": "2026-12-14T23:45:28.256657+00:00",
+   "starts_at": null,
+   "ends_at": null,
+   "updated_at": "2026-12-14T23:45:28.256657+00:00",
+   "lang": "ja",
+   "platform": "all"
+  },
   {
    "id": 3,
    "title": "ゲームのお知らせとお問い合わせ方法",
