@@ -154,3 +154,23 @@ html:lang(ja) body, html:lang(en) body { word-break: normal; line-break: strict;
 .langs a { padding: 3px 10px; border-radius: 999px; text-decoration: none; font-weight: 700; }
 .langs a[aria-current] { background: var(--lilac-l); color: var(--ink); }
 .trans-note { margin: 0 0 16px; padding: 10px 14px; background: #faf5ff; border: 2px dashed var(--line); border-radius: 14px; font-size: 14px !important; color: var(--ink-2); }
+
+/* ───── 무료 이벤트 쿠폰 등록(2026-12-15, coupon.html · coupon.js) ───── */
+.cpw-lead { color: var(--ink-2); }
+.cpw-form { display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin: 14px 0 8px; }
+.cpw-form[hidden], .cpw-msg[hidden], .cpw-btns[hidden] { display: none; }
+.cpw-form label { font-weight: 800; margin-top: 8px; }
+.cpw-form input { font: inherit; font-size: 18px; letter-spacing: .04em; padding: 10px 14px; border: 3px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
+.cpw-form input:focus { outline: none; border-color: var(--lilac); box-shadow: 0 0 0 3px var(--lilac-l); }
+.cpw-form input:disabled { background: #f4eff8; color: #a898be; }
+.cpw-form .btn:disabled { background: #b8adc6; cursor: default; filter: none; }
+.cpw-form button { font: inherit; cursor: pointer; }
+.cpw-hint { margin: 0; font-size: 13.5px !important; color: var(--ink-2); }
+.cpw-sent { margin: 0; font-weight: 700; }
+.cpw-btns { margin: 12px 0 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.cpw-msg { margin: 12px 0; padding: 10px 14px; border-radius: 14px; background: #faf5ff; border: 2px solid var(--line); font-weight: 700; }
+.cpw-msg.cpw-ok { background: #f0fbf4; border-color: #9fdcb5; color: #1f6b3a; }
+.cpw-msg.cpw-err { background: #fff4fa; border-color: #ffc2de; color: var(--pink-d); }
+.cpw-soon { color: var(--ink-2); }
+.cpw-rules { margin-top: 18px !important; color: var(--ink-2); }
+.cpw-rules li { font-size: 14px !important; }
