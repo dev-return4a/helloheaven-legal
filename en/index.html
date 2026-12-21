@@ -7,11 +7,11 @@
 <meta name="description" content="Official website of Hello Heaven, a merge tower defense game where the Demon Lord and a monster army invade Heaven">
 <meta property="og:title" content="Hello Heaven — Official Website">
 <meta property="og:description" content="Official website of Hello Heaven, a merge tower defense game where the Demon Lord and a monster army invade Heaven">
-<meta property="og:image" content="../img/og.jpg">
+<meta property="og:image" content="https://helloheaven.returnj.com/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#b9a2e8">
+<meta name="theme-color" content="#0b102b">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=20261218b">
+<link rel="stylesheet" href="../moon047.css?v=047moon1">
 <link rel="alternate" hreflang="ko" href="https://helloheaven.returnj.com/">
 <link rel="alternate" hreflang="en" href="https://helloheaven.returnj.com/en/">
 <link rel="alternate" hreflang="ja" href="https://helloheaven.returnj.com/ja/">
@@ -34,27 +34,39 @@
 </header>
 <main>
 <nav class="langs" aria-label="Language"><a href="../" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true"> · </span><a href="../en/" aria-current="page" lang="en">English</a><span aria-hidden="true"> · </span><a href="../ja/" lang="ja" hreflang="ja">日本語</a></nav>
-<section class="hero card">
-  <div class="hero-art" role="img" aria-label="Hello Heaven key art"></div>
+<section class="hero" aria-labelledby="game-name">
+  <div class="hero-art" aria-hidden="true">
+    <img class="lord" src="../img/lord.webp" alt="" fetchpriority="high">
+    <img class="mort" src="../img/mort.webp" alt="" fetchpriority="high">
+  </div>
   <div class="hero-tx">
-    <img class="hero-logo" src="../img/logo.png" alt="Hello Heaven" width="320">
-    <p class="tagline">The Little Demon Lord's invasion of Heaven</p>
-    <p class="lead">Hello Heaven is a vertical defense game where the Little Demon Lord, heir to the Former Demon Lord, leads Monsters and Familiars up to Heaven. Summon and merge Monsters, and beat back the Angel army swarming toward your camp.</p>
-    <div class="stores"><a class="store" href="https://apps.apple.com/app/id6842447688" target="_blank" rel="noopener"><span class="store-ic store-ios"></span><span class="store-tx"><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.returnj.helloheaven" target="_blank" rel="noopener"><span class="store-ic store-aos"></span><span class="store-tx"><small>GET IT ON</small><b>Google Play</b></span></a><span class="store store-off" aria-disabled="true"><span class="store-ic store-one"></span><span class="store-tx"><small>Coming soon</small><b>ONE store</b></span></span></div>
+    <h1 id="game-name"><img class="hero-logo" src="../img/logo.webp" alt="Hello Heaven" width="320" fetchpriority="high"></h1>
+    <p class="tagline">Merge monsters. Defend the Hellgate.</p>
+    <p class="lead">The angels painted over your home. Summon monsters, merge matching pairs and stop the angels at the gate.</p>
+    <div class="stores" role="group" aria-label="Download the current version"><a class="store" href="https://apps.apple.com/app/id6842447688" target="_blank" rel="noopener"><span class="store-ic store-ios"></span><span class="store-tx"><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.returnj.helloheaven" target="_blank" rel="noopener"><span class="store-ic store-aos"></span><span class="store-tx"><small>GET IT ON</small><b>Google Play</b></span></a></div>
+    <a class="jump" href="#preview">0.4.7 preview <span aria-hidden="true">↓</span></a>
   </div>
 </section>
+<section id="preview" aria-labelledby="preview-title">
+  <p class="eyebrow">0.4.7 preview</p>
+  <h2 id="preview-title">Under a new moon</h2>
+  <p class="note">These screens show an update in development. The final version may differ.</p>
+  <div class="gallery"><article class="preview-item"><a class="phone" href="../img/en-047-home.webp" target="_blank" rel="noopener"><img src="../img/en-047-home.webp" alt="The Demon Lord and familiars on the moonlit steps of Angel School" loading="lazy" width="550" height="1195"></a><h3>Moonlit lobby</h3><p>Check the difficulty and your next wave reward before heading into battle.</p></article>
+<article class="preview-item"><a class="phone" href="../img/en-047-action-ch2.webp" target="_blank" rel="noopener"><img src="../img/en-047-action-ch2.webp" alt="Familiars and monsters defending against the angels on wave 39" loading="lazy" width="550" height="1195"></a><h3>Merge and defend</h3><p>Drag one matching monster onto the other. Your stronger monster stays where you release it, so choose a tile near the angels’ path.</p></article>
+<article class="preview-item"><a class="phone" href="../img/en-047-eclipse-cut.webp" target="_blank" rel="noopener"><img src="../img/en-047-eclipse-cut.webp" alt="Three familiars split the red moon in Final Eclipse" loading="lazy" width="550" height="1195"></a><h3>Final Eclipse</h3><p>Drag the moon button onto a crowd and release. The familiars on the field join forces for two strikes.</p></article>
+<article class="preview-item"><a class="phone" href="../img/en-047-familiar-detail.webp" target="_blank" rel="noopener"><img src="../img/en-047-familiar-detail.webp" alt="Mort’s stats and level-up cost" loading="lazy" width="550" height="1195"></a><h3>Power up a familiar</h3><p>Compare Mort’s current damage and attack speed with the next level before spending your shards.</p></article></div>
+</section>
+<section class="community" aria-labelledby="community-title">
+  <h2 id="community-title">Share your strategy</h2>
+  <p>Swap tactics with other players and follow the next update.</p>
+  <div class="channels">
+    <a href="notice.html">News</a>
 
-<div class="feats">
-<section class="feat"><div class="phone"><img src="../img/shot_battle.jpg" alt="Screenshot: Summon, merge, and defend" loading="lazy"></div><div class="feat-tx"><span class="deco deco-0"></span><h3>Summon, merge, and defend</h3><p>Tap an empty tile to call a Monster, and merge two of the same Monster (same grade) to raise it one grade. Place them just right along the path to stop the Angels and Bosses that rush in every Wave.</p></div></section>
-<section class="feat rev"><div class="phone"><img src="../img/shot_fam.jpg" alt="Screenshot: Collect and raise Familiars" loading="lazy"></div><div class="feat-tx"><span class="deco deco-1"></span><h3>Collect and raise Familiars</h3><p>Sign Contracts with Familiars, your trusty named followers, and level them up with Shards and Gold. Build a Deck with the Familiars you like best and take them into battle.</p></div></section>
-<section class="feat"><div class="phone"><img src="../img/shot_lobby.jpg" alt="Screenshot: Keep growing outside battle" loading="lazy"></div><div class="feat-tx"><span class="deco deco-2"></span><h3>Keep growing outside battle</h3><p>Climb one place in Heaven with each Chapter, and take on higher Difficulties, from Normal all the way to Chaos. Join a Legion to enjoy Raids and the District War together with your Legion members.</p></div></section>
-</div>
-
-<section class="notice card">
-  <span class="deco deco-n"></span>
-  <h2>News</h2>
-  <p>Hello Heaven is now available on Google Play and the App Store. We'll share new updates here and on Discord.</p>
-  <p class="notice-links"><a class="btn" href="https://discord.gg/sPBFb4TZE6" target="_blank" rel="noopener">Discord</a><a class="btn btn-ghost" href="support.html">Support</a><a class="btn btn-ghost" href="odds.html">Drop Rates</a></p>
+    <a href="https://discord.gg/sPBFb4TZE6" target="_blank" rel="noopener">Discord</a>
+    <a href="https://x.com/HelloHeavenGame" target="_blank" rel="noopener">X</a>
+    <a href="https://www.instagram.com/helloheavengame/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61597973394656" target="_blank" rel="noopener">Facebook</a>
+  </div>
 </section>
 
 </main>
