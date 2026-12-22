@@ -7,11 +7,11 @@
 <meta name="description" content="クーポン登録 — ハローヘブン">
 <meta property="og:title" content="クーポン登録 | ハローヘブン">
 <meta property="og:description" content="クーポン登録 — ハローヘブン">
-<meta property="og:image" content="../img/og.jpg">
+<meta property="og:image" content="https://helloheaven.returnj.com/img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#b9a2e8">
+<meta name="theme-color" content="#0b102b">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=20261218b">
+<link rel="stylesheet" href="../style.css?v=049gifts1">
 <meta name="referrer" content="no-referrer">
 <link rel="alternate" hreflang="ko" href="https://helloheaven.returnj.com/coupon.html">
 <link rel="alternate" hreflang="en" href="https://helloheaven.returnj.com/en/coupon.html">
@@ -21,6 +21,7 @@
 <body class="doc">
 <header class="top">
   <a class="brand" href="./"><img src="../img/logo_s.png" alt="ハローヘブン" width="110"></a>
+  <a class="ticket-link" href="coupon.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6Z"/><path d="M15 5v14" stroke-dasharray="2 2"/><path fill="currentColor" stroke="none" d="m9 8 1.2 2.8L13 12l-2.8 1.2L9 16l-1.2-2.8L5 12l2.8-1.2Z"/></svg>クーポン</a>
   <input type="checkbox" id="nav-t" class="nav-t" aria-label="メニューを開く">
   <label for="nav-t" class="burger" aria-hidden="true"><span></span><span></span><span></span></label>
   <nav class="nav">
@@ -34,13 +35,14 @@
   </nav>
 </header>
 <main>
-<article class="card doc-card" id="coupon-app"><nav class="langs" aria-label="Language"><a href="../coupon.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true"> · </span><a href="../en/coupon.html" lang="en" hreflang="en">English</a><span aria-hidden="true"> · </span><a href="../ja/coupon.html" aria-current="page" lang="ja">日本語</a></nav><h1>クーポン登録</h1><p class="cpw-lead">無料イベントクーポン専用の登録ページです。お知らせ・イベントでご案内した無料クーポンのうち、Web登録が可能なクーポンのみ登録できます。<br>報酬はゲーム内のメールボックスにお送りします（Android・iOSとも同じゲーム内メール）。</p><form id="cpw-f1" class="cpw-form" novalidate><label for="cpw-player">プレイヤーコード</label><input id="cpw-player" name="player" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16"><p class="cpw-hint">ゲーム内のプロフィール（設定 &gt; アカウント上部のプロフィール欄）またはフレンド画面の「マイコード」で確認できます。</p><label for="cpw-code">クーポンコード</label><input id="cpw-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><p class="cpw-btns"><button class="btn" type="submit">認証番号を受け取る</button></p></form><form id="cpw-f2" class="cpw-form" novalidate hidden><p class="cpw-sent">条件に合う場合、ゲーム内のメールボックスに6桁の認証番号をお送りしました。10分以内に下に入力してください。</p><p class="cpw-hint">メールが届かない場合は、プレイヤーコード・クーポンコードをご確認ください（受け取り済みのクーポンや登録できないクーポンの場合はメールが届きません）。</p><label for="cpw-otp">認証番号（6桁）</label><input id="cpw-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><p class="cpw-btns"><button class="btn" type="submit">クーポンを登録</button> <button class="btn btn-ghost" type="button" id="cpw-restart">最初からやり直す</button></p></form><p id="cpw-msg" class="cpw-msg" role="status" aria-live="polite" hidden></p><p class="cpw-btns" id="cpw-again" hidden><button class="btn btn-ghost" type="button">最初からやり直す</button></p><ul class="cpw-rules"><li>同じクーポンは1アカウントにつき1回のみ受け取れます。</li><li>認証番号の有効期限は10分で、入力は5回までです。</li><li>心当たりのない認証番号メールが届いた場合は無視してください。認証番号は誰にも教えないでください。</li></ul><noscript><p>クーポンを登録するには JavaScript を有効にしてください。</p></noscript></article><script>window.HH_COUPON={"api":"https://hello-heaven-api-pbc22aqflq-du.a.run.app","lang":"ja"};</script><script src="../coupon.js"></script>
+<article class="card doc-card" id="coupon-app"><nav class="langs" aria-label="Language"><a href="../coupon.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true"> · </span><a href="../en/coupon.html" lang="en" hreflang="en">English</a><span aria-hidden="true"> · </span><a href="../ja/coupon.html" aria-current="page" lang="ja">日本語</a></nav><h1>クーポン登録</h1><p class="cpw-lead">ゲーム内メールで認証して報酬を受け取れます。 認証番号の再送には1分間お待ちください。</p><div class="coupons" role="group" aria-label="クーポンを選択"><button type="button" class="voucher" data-code="WELCOME2026" aria-pressed="false"><span class="gift-title">リリース記念</span><b>WELCOME2026</b><span class="loot"><span><img width="26" height="26" src="../img/meta_diamond.webp" alt="ダイヤ" title="ダイヤ">300</span><span><img width="26" height="26" src="../img/meta_ticket.webp" alt="宝物ガチャ券" title="宝物ガチャ券">5</span></span><small>期限なし</small><span class="pick">選択</span><span class="picked">✓ 選択中</span></button><button type="button" class="voucher" data-code="RETURNJ" aria-pressed="false"><span class="gift-title">スタジオギフト</span><b>RETURNJ</b><span class="loot"><span><img width="26" height="26" src="../img/ui_coin.webp" alt="金貨" title="金貨">3,000</span><span><img width="26" height="26" src="../img/meta_stamina.webp" alt="行動力" title="行動力">30</span></span><small>期限なし</small><span class="pick">選択</span><span class="picked">✓ 選択中</span></button><button type="button" class="voucher" data-code="THANKYOU1204" aria-pressed="false" data-end="2026-12-31T15:00:00Z"><span class="gift-title">テスト参加のお礼</span><b>THANKYOU1204</b><span class="loot"><span><img width="26" height="26" src="../img/meta_diamond.webp" alt="ダイヤ" title="ダイヤ">500</span><span><img width="26" height="26" src="../img/meta_ticket.webp" alt="宝物ガチャ券" title="宝物ガチャ券">10</span></span><small>2026 · 12月31日まで (KST)</small><span class="pick">選択</span><span class="picked">✓ 選択中</span></button></div><form id="cpw-f1" class="cpw-form" novalidate><label for="cpw-player">プレイヤーコード</label><input id="cpw-player" name="player" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16"><p class="cpw-hint">ゲーム内のプロフィール（設定 &gt; アカウント上部のプロフィール欄）またはフレンド画面の「マイコード」で確認できます。</p><label for="cpw-code">クーポンコード</label><input id="cpw-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"><p class="cpw-btns"><button class="btn" type="submit">認証番号を受け取る</button></p></form><form id="cpw-f2" class="cpw-form" novalidate hidden><p class="cpw-sent">条件に合う場合、ゲーム内のメールボックスに6桁の認証番号をお送りしました。10分以内に下に入力してください。</p><p class="cpw-hint">メールが届かない場合は、プレイヤーコード・クーポンコードをご確認ください（受け取り済みのクーポンや登録できないクーポンの場合はメールが届きません）。</p><label for="cpw-otp">認証番号（6桁）</label><input id="cpw-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><p class="cpw-btns"><button class="btn" type="submit">クーポンを登録</button> <button class="btn btn-ghost" type="button" id="cpw-restart">最初からやり直す</button></p></form><p id="cpw-msg" class="cpw-msg" role="status" aria-live="polite" hidden></p><p class="cpw-btns" id="cpw-again" hidden><button class="btn btn-ghost" type="button">最初からやり直す</button></p><ul class="cpw-rules"><li>同じクーポンは1アカウントにつき1回のみ受け取れます。</li><li>認証番号の有効期限は10分で、入力は5回までです。</li><li>心当たりのない認証番号メールが届いた場合は無視してください。認証番号は誰にも教えないでください。</li></ul><noscript><p>クーポンを登録するには JavaScript を有効にしてください。</p></noscript></article><script>window.HH_COUPON={"api":"https://hello-heaven-api-pbc22aqflq-du.a.run.app","lang":"ja"};</script><script src="../coupon.js?v=049gifts1"></script>
 </main>
 <footer class="foot">
   <div class="foot-in">
     <img class="foot-logo" src="../img/logo_s.png" alt="" width="96">
     <nav class="foot-nav">
       <a href="notice.html">お知らせ</a>
+      <a href="coupon.html">クーポン</a>
       <a href="support.html">サポート</a>
       <a href="terms.html">利用規約</a>
       <a href="privacy.html"><strong>プライバシーポリシー</strong></a>

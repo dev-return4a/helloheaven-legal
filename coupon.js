@@ -91,10 +91,25 @@
     return { text: X.net, kind: 'err', step: 2 };
   }
   /** 기본 화면(빌드 때 그림 — 자바스크립트 없이도 안내는 보임). on = API 주소가 있음. */
+  function catalog(lang) {
+    var words = {
+      ko:['출시 환영','스튜디오 선물','테스트 참여 감사','기한 없음','12월 31일까지','다이아','보물 뽑기권','금화','행동력','선택','선택됨','쿠폰 선택','게임 우편으로 인증하고 보상을 받으세요.','인증번호는 1분 간격으로 요청할 수 있어요.'],
+      en:['Welcome gift','Studio gift','Playtest thanks','No expiry','Through Dec 31','Diamonds','Treasure tickets','Gold','Energy','Select','Selected','Choose a coupon','Verify your code and collect rewards in your game mailbox.','Wait one minute between code requests.'],
+      ja:['リリース記念','スタジオギフト','テスト参加のお礼','期限なし','12月31日まで','ダイヤ','宝物ガチャ券','金貨','行動力','選択','選択中','クーポンを選択','ゲーム内メールで認証して報酬を受け取れます。','認証番号の再送には1分間お待ちください。']
+    }[lang || 'ko'];
+    var items = [['WELCOME2026',300,5],['RETURNJ','3,000',30],['THANKYOU1204',500,10]];
+    function reward(i,n) {
+      return '<span><img width="26" height="26" src="img/'+['meta_diamond','meta_ticket','ui_coin','meta_stamina'][i]+'.webp" alt="'+words[5+i]+'" title="'+words[5+i]+'">'+n+'</span>';
+    }
+    return '<p class="cpw-lead">'+words[12]+' '+words[13]+'</p><div class="coupons" role="group" aria-label="'+words[11]+'">'+items.map(function(row,i){
+      var k=i===1?2:0;
+      return '<button type="button" class="voucher" data-code="'+row[0]+'" aria-pressed="false"'+(i===2?' data-end="2026-12-31T15:00:00Z"':'')+'><span class="gift-title">'+words[i]+'</span><b>'+row[0]+'</b><span class="loot">'+reward(k,row[1])+reward(k+1,row[2])+'</span><small>'+(i===2?'2026 · '+words[4]+' (KST)':words[3])+'</small><span class="pick">'+words[9]+'</span><span class="picked">✓ '+words[10]+'</span></button>';
+    }).join('')+'</div>';
+  }
   function markup(lang, on) {
     var X = tx(lang), dis = on ? '' : ' disabled';
     return '<h1>' + esc(X.title) + '</h1>' +
-      '<p class="cpw-lead">' + esc(X.lead) + '<br>' + esc(X.mailNote) + '</p>' +
+      (on ? catalog(lang) : '<p class="cpw-lead">'+esc(X.lead)+'</p>') +
       (on ? '' : '<p class="cpw-msg cpw-soon" role="status">' + esc(X.soon) + '</p>') +
       '<form id="cpw-f1" class="cpw-form" novalidate>' +
         '<label for="cpw-player">' + esc(X.player) + '</label><input id="cpw-player" name="player" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16"' + dis + '>' +
@@ -122,8 +137,31 @@
   if (!f1 || !f2 || !msg) return;
   if (!BASE) { Array.prototype.forEach.call(f1.querySelectorAll('input,button'), function (e) { e.disabled = true; }); return; }
   var ticket = null, busy = false;
+  var list = document.querySelector && document.querySelector('.coupons');
+  if (list) {
+    var cards = list.querySelectorAll('.voucher');
+    function sync() {
+      var code = norm('', f1.code.value).code;
+      cards.forEach(function(card) {
+        if (card.dataset.end && Date.now() >= Date.parse(card.dataset.end)) card.hidden = true;
+        card.setAttribute('aria-pressed',String(code === card.dataset.code));
+      });
+    }
+    sync();
+    f1.code.addEventListener('input', sync);
+    cards.forEach(function(card) {
+      card.addEventListener('click', function() {
+        if (busy || f1.hidden) return;
+        f1.code.value = card.dataset.code;
+        sync(); say('', '');
+        (f1.player.value ? f1.code : f1.player).focus();
+        f1.scrollIntoView({block:'center'});
+      });
+    });
+  }
   function say(t, kind) { msg.textContent = t || ''; msg.hidden = !t; msg.className = 'cpw-msg' + (kind ? ' cpw-' + kind : ''); }
   function show(step) {   // 1 = 처음 · 2 = 인증번호 · 0 = 끝(결과만)
+    if (list) list.hidden = step !== 1;
     f1.hidden = step !== 1; f2.hidden = step !== 2; if (again) again.hidden = step !== 0;
     if (step !== 2) { ticket = null; f2.otp.value = ''; }
     if (step === 1) f1.player.focus(); else if (step === 2) f2.otp.focus();
