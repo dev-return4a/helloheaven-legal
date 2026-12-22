@@ -220,3 +220,15 @@ html:lang(ja) body, html:lang(en) body { word-break: normal; line-break: strict;
   .lead { font-size:14px }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+
+.hero .play-demo {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin:0 auto 14px; padding:11px 12px; width:min(100%,342px); min-height:48px;
+  background:linear-gradient(165deg,#fff1bf,#ffca7c); color:#241940;
+  border:1px solid #fff1d6; border-radius:14px; text-decoration:none;
+  font-size:clamp(13px,3.5vw,16px); font-weight:800; line-height:1.4;
+  box-shadow:0 3px 0 #92542b,0 5px 18px #17133455; text-wrap:balance;
+}
+.hero .play-demo:hover { filter:brightness(1.07) }
+.hero .play-demo:focus-visible { outline:3px solid white; outline-offset:4px }
+.hero .play-demo:active { transform:translateY(2px) }

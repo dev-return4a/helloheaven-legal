@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hello Heaven</title><style>body{background:#281939;color:white}a{color:white;padding:10px}</style></head><body>
+<script>
+const choice=new URLSearchParams(location.search).get('lang')||navigator.language.slice(0,2);
+location.replace((['ko','en','ja'].includes(choice)?choice:'en')+'.html');
+</script>
+<a href="ko.html">한국어</a><a href="en.html">English</a><a href="ja.html">日本語</a></body></html>
