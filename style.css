@@ -284,3 +284,5 @@ html:lang(ja) body, html:lang(en) body { word-break: normal; line-break: strict;
  .doc main{padding:12px 9px 26px}
  .doc-card p,.doc-card li{line-height:1.65}
 }
+
+.all-races{font-size:14px;color:#cee6ff;grid-column:1}.voucher small{align-self:end}.pick,.picked{margin-top:auto}@media(max-width:740px){.pick,.picked{grid-row:1/6;margin:0}}

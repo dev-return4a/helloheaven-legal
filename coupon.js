@@ -97,13 +97,14 @@
       en:['Welcome gift','Studio gift','Playtest thanks','No expiry','Through Dec 31','Diamonds','Treasure tickets','Gold','Energy','Select','Selected','Choose a coupon','Verify your code and collect rewards in your game mailbox.','Wait one minute between code requests.'],
       ja:['リリース記念','スタジオギフト','テスト参加のお礼','期限なし','12月31日まで','ダイヤ','宝物ガチャ券','金貨','行動力','選択','選択中','クーポンを選択','ゲーム内メールで認証して報酬を受け取れます。','認証番号の再送には1分間お待ちください。']
     }[lang || 'ko'];
-    var items = [['WELCOME2026',300,5],['RETURNJ','3,000',30],['THANKYOU1204',500,10]];
+    var items = [['WELCOME2026',300,5],['RETURNJ','3,000',30,5]];
     function reward(i,n) {
       return '<span><img width="26" height="26" src="img/'+['meta_diamond','meta_ticket','ui_coin','meta_stamina'][i]+'.webp" alt="'+words[5+i]+'" title="'+words[5+i]+'">'+n+'</span>';
     }
     return '<p class="cpw-lead">'+words[12]+' '+words[13]+'</p><div class="coupons" role="group" aria-label="'+words[11]+'">'+items.map(function(row,i){
       var k=i===1?2:0;
-      return '<button type="button" class="voucher" data-code="'+row[0]+'" aria-pressed="false"'+(i===2?' data-end="2026-12-31T15:00:00Z"':'')+'><span class="gift-title">'+words[i]+'</span><b>'+row[0]+'</b><span class="loot">'+reward(k,row[1])+reward(k+1,row[2])+'</span><small>'+(i===2?'2026 · '+words[4]+' (KST)':words[3])+'</small><span class="pick">'+words[9]+'</span><span class="picked">✓ '+words[10]+'</span></button>';
+      var cards=row[3]?'<span class="all-races">'+({ko:'마물 카드 7종 각 5장',en:'5 cards per monster type (7 types)',ja:'魔物カード全7種 各5枚'}[lang||'ko'])+'</span>':'';
+      return '<button type="button" class="voucher" data-code="'+row[0]+'" aria-pressed="false"'+(i===2?' data-end="2026-12-31T15:00:00Z"':'')+'><span class="gift-title">'+words[i]+'</span><b>'+row[0]+'</b><span class="loot">'+reward(k,row[1])+reward(k+1,row[2])+'</span>'+cards+'<small>'+(i===2?'2026 · '+words[4]+' (KST)':words[3])+'</small><span class="pick">'+words[9]+'</span><span class="picked">✓ '+words[10]+'</span></button>';
     }).join('')+'</div>';
   }
   function markup(lang, on) {
