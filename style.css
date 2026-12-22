@@ -286,3 +286,5 @@ html:lang(ja) body, html:lang(en) body { word-break: normal; line-break: strict;
 }
 
 .all-races{font-size:14px;color:#cee6ff;grid-column:1}.voucher small{align-self:end}.pick,.picked{margin-top:auto}@media(max-width:740px){.pick,.picked{grid-row:1/6;margin:0}}
+
+#copy-code{padding:8px 12px;border-radius:10px;border:1px solid #798abb;font:inherit;color:#e9edff;background:#303b68;cursor:pointer}#copy-status{margin-inline-start:12px;font-size:14px;color:#cde8ff}.voucher .loot{min-height:36px}

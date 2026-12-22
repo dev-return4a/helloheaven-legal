@@ -20,7 +20,7 @@
       invalid: function (n) { return '인증번호가 맞지 않거나 만료됐어요. (남은 횟수 ' + n + '번)'; },
       expired: '인증번호가 만료됐거나 입력 횟수를 넘었어요. 처음부터 다시 해 주세요.',
       busy: '요청이 많아요. 잠시 뒤 다시 해 주세요.', bad: '입력한 코드 형식을 확인해 주세요.',
-      badPlayer: '플레이어 코드는 영문 · 숫자 6~12자예요.', badCode: '쿠폰 코드는 영문 · 숫자 4~20자예요.', badOtp: '인증번호 6자리 숫자를 넣어 주세요.',
+      badPlayer: '플레이어 코드는 영문 · 숫자 6~12자예요.', badCode: '대문자와 숫자를 공백 없이 정확히 입력해 주세요.', badOtp: '인증번호 6자리 숫자를 넣어 주세요.',
       off: '지금은 쿠폰 등록을 쓸 수 없어요(점검 중이거나 준비 중). 잠시 뒤 다시 해 주세요.', net: '연결이 원활하지 않아요. 잠시 뒤 다시 해 주세요.',
       wait: '보내는 중…', soon: '공식 홈페이지 쿠폰 등록은 준비 중이에요.',
       rules: ['계정마다 같은 쿠폰은 한 번만 받을 수 있어요.', '인증번호는 10분 동안, 5번까지 입력할 수 있어요.', '요청하지 않은 인증번호 우편을 받았다면 무시해 주세요. 인증번호는 누구에게도 알려 주지 마세요.'],
@@ -38,7 +38,7 @@
       invalid: function (n) { return 'The verification code is incorrect or has expired. (' + n + ' tries left)'; },
       expired: 'The verification code has expired or too many attempts were made. Please start over.',
       busy: 'Too many requests. Please try again in a little while.', bad: 'Please check the format of the codes you entered.',
-      badPlayer: 'Player codes are 6 to 12 letters or numbers.', badCode: 'Coupon codes are 4 to 20 letters or numbers.', badOtp: 'Please enter the 6-digit verification code.',
+      badPlayer: 'Player codes are 6 to 12 letters or numbers.', badCode: 'Enter the code exactly as shown, using uppercase letters and digits without spaces.', badOtp: 'Please enter the 6-digit verification code.',
       off: 'Coupon redemption is not available right now (maintenance or not yet open). Please try again later.', net: 'Connection problem. Please try again in a little while.',
       wait: 'Sending…', soon: 'Coupon redemption on the official website is coming soon.',
       rules: ['Each account can redeem the same coupon only once.', 'The verification code is valid for 10 minutes and can be entered up to 5 times.', 'If you received a verification mail you did not request, please ignore it. Never share your verification code with anyone.'],
@@ -56,7 +56,7 @@
       invalid: function (n) { return '認証番号が正しくないか、有効期限が切れています。（残り' + n + '回）'; },
       expired: '認証番号の有効期限が切れたか、入力回数の上限を超えました。最初からやり直してください。',
       busy: 'リクエストが集中しています。しばらくしてからもう一度お試しください。', bad: '入力したコードの形式をご確認ください。',
-      badPlayer: 'プレイヤーコードは英数字6～12文字です。', badCode: 'クーポンコードは英数字4～20文字です。', badOtp: '6桁の認証番号を入力してください。',
+      badPlayer: 'プレイヤーコードは英数字6～12文字です。', badCode: '半角英大文字と数字を空白なしで正確に入力してください。', badOtp: '6桁の認証番号を入力してください。',
       off: '現在クーポン登録はご利用いただけません（メンテナンス中または準備中）。しばらくしてからお試しください。', net: '接続が不安定です。しばらくしてからもう一度お試しください。',
       wait: '送信中…', soon: '公式サイトでのクーポン登録は準備中です。',
       rules: ['同じクーポンは1アカウントにつき1回のみ受け取れます。', '認証番号の有効期限は10分で、入力は5回までです。', '心当たりのない認証番号メールが届いた場合は無視してください。認証番号は誰にも教えないでください。'],
@@ -64,8 +64,8 @@
   };
   function tx(lang) { return TX[lang] || TX.ko; }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  /** 입력 정리: 공백 · 하이픈 제거, 쿠폰 코드는 대문자. */
-  function norm(player, code) { return { player: String(player == null ? '' : player).replace(/[\s-]+/g, ''), code: String(code == null ? '' : code).replace(/[\s-]+/g, '').toUpperCase() }; }
+  /** 플레이어 코드만 정리하고 쿠폰 코드는 입력값 그대로 검사한다. */
+  function norm(player, code) { return { player: String(player == null ? '' : player).replace(/[\s-]+/g, ''), code: typeof code === 'string' ? code : '' }; }
   /** 1단계 입력 확인 → null(통과) 또는 문구 키. */
   function check1(player, code) { var n = norm(player, code); return !PLAYER_RX.test(n.player) ? 'badPlayer' : !CODE_RX.test(n.code) ? 'badCode' : null; }
   function cleanOtp(otp) { return String(otp == null ? '' : otp).replace(/\D+/g, ''); }
@@ -93,9 +93,9 @@
   /** 기본 화면(빌드 때 그림 — 자바스크립트 없이도 안내는 보임). on = API 주소가 있음. */
   function catalog(lang) {
     var words = {
-      ko:['출시 환영','스튜디오 선물','테스트 참여 감사','기한 없음','12월 31일까지','다이아','보물 뽑기권','금화','행동력','선택','선택됨','쿠폰 선택','게임 우편으로 인증하고 보상을 받으세요.','인증번호는 1분 간격으로 요청할 수 있어요.'],
-      en:['Welcome gift','Studio gift','Playtest thanks','No expiry','Through Dec 31','Diamonds','Treasure tickets','Gold','Energy','Select','Selected','Choose a coupon','Verify your code and collect rewards in your game mailbox.','Wait one minute between code requests.'],
-      ja:['リリース記念','スタジオギフト','テスト参加のお礼','期限なし','12月31日まで','ダイヤ','宝物ガチャ券','金貨','行動力','選択','選択中','クーポンを選択','ゲーム内メールで認証して報酬を受け取れます。','認証番号の再送には1分間お待ちください。']
+      ko:['출시 환영','스튜디오 선물','','기한 없음','12월 31일까지','다이아','보물 뽑기권','금화','행동력','선택','선택됨','쿠폰 선택','게임 우편으로 인증하고 보상을 받으세요.','인증번호는 1분 간격으로 요청할 수 있어요.'],
+      en:['Welcome gift','Studio gift','','No expiry','Through Dec 31','Diamonds','Treasure tickets','Gold','Energy','Select','Selected','Choose a coupon','Verify your code and collect rewards in your game mailbox.','Wait one minute between code requests.'],
+      ja:['リリース記念','スタジオギフト','','期限なし','12月31日まで','ダイヤ','宝物ガチャ券','金貨','行動力','選択','選択中','クーポンを選択','ゲーム内メールで認証して報酬を受け取れます。','認証番号の再送には1分間お待ちください。']
     }[lang || 'ko'];
     var items = [['WELCOME2026',300,5],['RETURNJ','3,000',30,5]];
     function reward(i,n) {
@@ -104,7 +104,7 @@
     return '<p class="cpw-lead">'+words[12]+' '+words[13]+'</p><div class="coupons" role="group" aria-label="'+words[11]+'">'+items.map(function(row,i){
       var k=i===1?2:0;
       var cards=row[3]?'<span class="all-races">'+({ko:'마물 카드 7종 각 5장',en:'5 cards per monster type (7 types)',ja:'魔物カード全7種 各5枚'}[lang||'ko'])+'</span>':'';
-      return '<button type="button" class="voucher" data-code="'+row[0]+'" aria-pressed="false"'+(i===2?' data-end="2026-12-31T15:00:00Z"':'')+'><span class="gift-title">'+words[i]+'</span><b>'+row[0]+'</b><span class="loot">'+reward(k,row[1])+reward(k+1,row[2])+'</span>'+cards+'<small>'+(i===2?'2026 · '+words[4]+' (KST)':words[3])+'</small><span class="pick">'+words[9]+'</span><span class="picked">✓ '+words[10]+'</span></button>';
+      return '<button type="button" class="voucher" data-code="'+row[0]+'" aria-pressed="false"><span class="gift-title">'+words[i]+'</span><b>'+row[0]+'</b><span class="loot">'+reward(k,row[1])+reward(k+1,row[2])+'</span>'+cards+'<small>'+words[3]+'</small><span class="pick">'+words[9]+'</span><span class="picked">✓ '+words[10]+'</span></button>';
     }).join('')+'</div>';
   }
   function markup(lang, on) {
@@ -115,7 +115,8 @@
       '<form id="cpw-f1" class="cpw-form" novalidate>' +
         '<label for="cpw-player">' + esc(X.player) + '</label><input id="cpw-player" name="player" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16"' + dis + '>' +
         '<p class="cpw-hint">' + esc(X.playerHint) + '</p>' +
-        '<label for="cpw-code">' + esc(X.code) + '</label><input id="cpw-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"' + dis + '>' +
+        '<label for="cpw-code">' + esc(X.code) + '</label><input id="cpw-code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="24"' + dis + '>' +
+        '<div id="copy-area" hidden><button type="button" id="copy-code">'+({ko:'코드 복사',en:'Copy code',ja:'コードをコピー'}[lang||'ko'])+'</button><span role="status" id="copy-status"></span></div>' +
         '<p class="cpw-btns"><button class="btn" type="submit"' + dis + '>' + esc(X.send) + '</button></p>' +
       '</form>' +
       '<form id="cpw-f2" class="cpw-form" novalidate hidden>' +
@@ -140,11 +141,24 @@
   var ticket = null, busy = false;
   var list = document.querySelector && document.querySelector('.coupons');
   if (list) {
+    var copyArea=document.getElementById('copy-area'), copyStatus=document.getElementById('copy-status');
+    document.getElementById('copy-code').addEventListener('click',async function(){
+      var value=f1.code.value;
+      if(!CODE_RX.test(value))return;
+      try {
+        await navigator.clipboard.writeText(value);
+        copyStatus.textContent=({ko:'복사했어요',en:'Copied',ja:'コピーしました'})[CFG.lang||'ko'];
+      } catch (e) {
+        f1.code.select();
+        copyStatus.textContent=({ko:'선택한 코드를 복사하세요',en:'Copy the selected text',ja:'選択したコードをコピーしてください'})[CFG.lang||'ko'];
+      }
+    });
     var cards = list.querySelectorAll('.voucher');
     function sync() {
       var code = norm('', f1.code.value).code;
+      copyArea.hidden=!CODE_RX.test(code);
+      copyStatus.textContent='';
       cards.forEach(function(card) {
-        if (card.dataset.end && Date.now() >= Date.parse(card.dataset.end)) card.hidden = true;
         card.setAttribute('aria-pressed',String(code === card.dataset.code));
       });
     }
